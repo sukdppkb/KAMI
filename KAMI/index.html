@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pendaftaran KAMI – Kem Amal Islami</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--em:#0b5d45;--em2:#064431;--gold:#c8a24a;--gold-soft:#f3e9cc;--bg:#f6f8f5;--card:#fff;--ink:#17261f;--mute:#5d6e65;--line:#dbe3dd;--err:#b3261e;--ok:#0b5d45;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1713;--card:#15231c;--ink:#e8f0ea;--mute:#9db0a5;--line:#27392f;--gold-soft:#2b2714;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.2}
+.hero{background:var(--em2);color:#fff;position:relative;overflow:hidden;padding:28px 18px 56px}
+.hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.wrap{max-width:760px;margin:0 auto;position:relative}
+.poster{width:100%;aspect-ratio:4/5;max-height:520px;border-radius:14px;border:2px solid var(--gold);background:#0a4f3b center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e9dcae;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);margin:22px 0 6px}
+.hero p{margin:0;color:#cfe3d8}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.1);border:1px solid rgba(200,162,74,.5);border-radius:99px;padding:5px 14px;font-size:.9rem}
+main{max-width:760px;margin:-30px auto 40px;padding:0 14px;position:relative}
+.steps{display:flex;background:var(--card);border-radius:12px;border:1px solid var(--line);padding:6px;gap:4px;margin-bottom:16px}
+.steps div{flex:1;text-align:center;padding:9px 4px;border-radius:8px;font-size:.88rem;color:var(--mute);font-weight:600}
+.steps div.on{background:var(--em);color:#fff}
+.steps div.done{color:var(--em)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.3rem;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.93rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+label i{font-style:normal;font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--em)}
+.bad{border-color:var(--err)}
+.msg{color:var(--err);font-size:.82rem;margin-top:4px;min-height:0}
+.pcard{border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.phead h3{font-size:1.05rem}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;background:var(--em);color:#fff}
+.btn.gold{background:var(--gold);color:#2a2105}
+.btn.ghost{background:transparent;color:var(--em);border:1.5px solid var(--em)}
+.btn.sm{padding:7px 12px;font-size:.85rem}
+.btn.del{background:transparent;color:var(--err);border:1.5px solid var(--err)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.add{width:100%;border-style:dashed}
+.bar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.bar .btn{flex:1;min-width:140px}
+.total{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.total b{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--em)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .total b{color:var(--gold)}}
+.pay{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+.qr{width:200px;height:200px;border:2px solid var(--gold);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;color:#555;overflow:hidden}
+.qr img{width:100%;height:100%;object-fit:contain}
+dl{margin:0}dt{color:var(--mute);font-size:.82rem}dd{margin:0 0 9px;font-weight:700}
+ol{padding-left:20px;margin:8px 0 0;color:var(--mute);font-size:.92rem}
+.drop{border:2px dashed var(--gold);border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:var(--bg)}
+.prev{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px}
+.prev img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.prev .pdf{width:84px;height:84px;border-radius:8px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--em)}
+.prev div.t{flex:1;min-width:0;word-break:break-all}
+.rv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rv span:first-child{color:var(--mute)}.rv span:last-child{font-weight:700;text-align:right}
+.tag{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.85rem}
+.ok{text-align:center}
+.ok .tick{width:72px;height:72px;border-radius:50%;background:var(--em);color:#fff;font-size:2.2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:3px solid var(--gold)}
+.ref{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--em);margin:6px 0 14px}
+.ov{position:fixed;inset:0;background:rgba(6,40,30,.65);display:none;align-items:center;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.ov div{background:var(--card);padding:24px 30px;border-radius:14px;text-align:center}
+.sp{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--em);border-radius:50%;margin:0 auto 10px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sp{animation-duration:3s}}
+.demo{font-size:.8rem;text-align:center;color:var(--mute);padding:0 14px 28px}
+.hide{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.pay{grid-template-columns:1fr}.qr{margin:0 auto}.steps div{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="pat" aria-hidden="true"><defs><pattern id="st" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 6l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="none" stroke="#c8a24a" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
+<div class="wrap">
+<div class="poster" id="poster"></div>
+<h1 id="ttl"></h1>
+<p id="tag"></p>
+<div class="facts" id="facts"></div>
+</div>
+</header>
+<main>
+<div class="steps" id="steps"><div>1. Maklumat</div><div>2. Bayaran</div><div>3. Semakan</div></div>
+
+<section id="s1">
+<div class="card"><h2>Maklumat ibu bapa / penjaga</h2><p class="sub">Diisi sekali sahaja untuk semua anak.</p>
+<div class="grid">
+<div class="full"><label>Nama penuh</label><input id="pn" autocomplete="name"></div>
+<div><label>Nombor IC</label><input id="pic" inputmode="numeric" placeholder="cth: 800101011234" maxlength="14"></div>
+<div><label>Telefon / WhatsApp</label><input id="ph" type="tel" inputmode="tel" placeholder="cth: 0123456789"></div>
+<div class="full"><label>Email <i>(pilihan)</i></label><input id="pe" type="email"></div>
+<div class="full"><label>Alamat <i>(pilihan)</i></label><textarea id="pa" rows="2"></textarea></div>
+</div></div>
+<div class="card"><h2>Maklumat peserta</h2><p class="sub">Umur 10 hingga 15 tahun. Tekan “Tambah peserta” untuk daftar adik-beradik.</p>
+<div id="plist"></div>
+<button class="btn ghost add" id="addp" type="button">+ Tambah Peserta</button></div>
+<div class="total"><div>Jumlah bayaran<br><small id="tn"></small></div><b id="tt"></b></div>
+<div class="bar"><button class="btn" id="to2" type="button">Seterusnya: Bayaran</button></div>
+</section>
+
+<section id="s2" class="hide">
+<div class="card"><h2>Bayaran</h2><p class="sub">Imbas kod QR, buat pembayaran, kemudian muat naik resit.</p>
+<div class="total"><div>Jumlah perlu dibayar</div><b class="amt"></b></div>
+<div class="pay"><div class="qr" id="qr"></div>
+<div><dl><dt>Nama penerima</dt><dd id="bn"></dd><dt>Bank</dt><dd id="bk"></dd><dt>Nombor akaun</dt><dd id="ba"></dd></dl>
+<b>Cara bayar</b><ol><li>Imbas QR atau buat pindahan ke akaun di atas.</li><li>Bayar tepat jumlah yang tertera.</li><li>Simpan tangkap layar atau resit.</li><li>Muat naik resit di bawah.</li></ol></div></div></div>
+<div class="card"><h2>Muat naik resit</h2><p class="sub">JPG, JPEG, PNG atau PDF. Maksimum 5 MB.</p>
+<div class="drop" id="drop" tabindex="0" role="button">Tekan untuk pilih fail resit</div>
+<input type="file" id="rf" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" class="hide">
+<div id="rprev" class="prev hide"></div><div class="msg" id="rm"></div>
+<p class="sub" style="margin:12px 0 0">Status bayaran: <span class="tag">Menunggu Pengesahan</span> — pihak penganjur akan menyemak resit anda.</p></div>
+<div class="bar"><button class="btn ghost" data-go="1" type="button">Kembali</button><button class="btn" id="to3" type="button">Seterusnya: Semakan</button></div>
+</section>
+
+<section id="s3" class="hide">
+<div class="card"><h2>Semak maklumat anda</h2><p class="sub">Pastikan semua betul sebelum menghantar.</p><div id="rv"></div></div>
+<div class="bar"><button class="btn ghost" data-go="1" type="button">Kembali dan Edit</button><button class="btn gold" id="send" type="button">Sahkan dan Hantar Pendaftaran</button></div>
+<div class="msg" id="sm" style="text-align:center;margin-top:10px"></div>
+</section>
+
+<section id="s4" class="hide">
+<div class="card ok"><div class="tick">✓</div><h2>Pendaftaran diterima</h2>
+<p class="sub">Simpan nombor rujukan anda.</p><div class="ref" id="ref"></div>
+<span class="tag">Menunggu Pengesahan</span>
+<p class="sub" style="margin-top:14px">Hantar maklumat ke WhatsApp penganjur untuk mempercepat pengesahan.</p>
+<div class="bar"><a class="btn" id="wa" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Hantar Maklumat ke WhatsApp</a>
+<a class="btn gold" id="wg" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Sertai Grup WhatsApp KAMI</a></div></div>
+</section>
+</main>
+<p class="demo">Pratonton reka bentuk. Data belum disimpan ke Google Sheets atau Drive; ini disambung selepas reka bentuk diluluskan.</p>
+<div class="ov" id="ov"><div><div class="sp"></div><b>Menghantar pendaftaran…</b><br><small>Jangan tutup halaman ini.</small></div></div>
+
+<script>
+// ===== CONFIGURATION (ubah di sini; kemudian dipindah ke sheet CONFIG) =====
+const CONFIG={
+ programName:'KAMI – Kem Amal Islami',
+ tagline:'Kem ibadah dan amal untuk anak-anak berumur 10 hingga 15 tahun.',
+ programDate:'7 -9 Disember', venue:'SRITI Batu Muda',
+ feePerParticipant:35,
+ posterUrl:'https://i.postimg.cc/RFVdYynH/Whats-App-Image-2026-11-30-at-00-56-46.jpg', qrUrl:'',
+ recipient:'[Nama penerima]', bank:'[Nama bank]', account:'[Nombor akaun]',
+ whatsappNumber:'60123456789', groupLink:'#',
+ maxParticipants:10
+};
+// ===========================================================================
+const $=id=>document.getElementById(id);
+const RM=n=>'RM'+n.toLocaleString('ms-MY',{minimumFractionDigits:0});
+let parts=[],uid=0,file=null,sending=false,step=1;
+
+$('ttl').textContent=CONFIG.programName;$('tag').textContent=CONFIG.tagline;
+$('facts').innerHTML='<span></span><span></span><span></span>';
+const f=$('facts').children;f[0].textContent=CONFIG.programDate;f[1].textContent=CONFIG.venue;f[2].textContent=RM(CONFIG.feePerParticipant)+' seorang';
+$('poster').innerHTML=CONFIG.posterUrl?'<img alt="Poster program KAMI" src="'+CONFIG.posterUrl+'">':'<div>Ruang poster program<br><small>Letak URL gambar di CONFIG.posterUrl</small></div>';
+$('qr').innerHTML=CONFIG.qrUrl?'<img alt="QR pembayaran" src="'+CONFIG.qrUrl+'">':'Ruang kod QR<br>(CONFIG.qrUrl)';
+$('bn').textContent=CONFIG.recipient;$('bk').textContent=CONFIG.bank;$('ba').textContent=CONFIG.account;
+$('wg').href=CONFIG.groupLink;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=()=>parts.length*CONFIG.feePerParticipant;
+
+function addPart(){
+ if(parts.length>=CONFIG.maxParticipants)return;
+ parts.push({id:++uid,name:'',age:'',ic:'',school:'',gender:'',level:''});render();
+}
+function render(){
+ $('plist').innerHTML=parts.map((p,i)=>`<div class="pcard" data-id="${p.id}">
+ <div class="phead"><h3>Peserta ${i+1}</h3>${parts.length>1?'<button type="button" class="btn del sm" data-del="'+p.id+'">Padam</button>':''}</div>
+ <div class="grid">
+ <div class="full"><label>Nama penuh</label><input data-k="name" value="${esc(p.name)}"></div>
+ <div><label>Umur (10–15)</label><input data-k="age" type="number" inputmode="numeric" min="10" max="15" value="${esc(p.age)}"></div>
+ <div><label>Nombor IC</label><input data-k="ic" inputmode="numeric" maxlength="14" value="${esc(p.ic)}"></div>
+ <div class="full"><label>Nama sekolah</label><input data-k="school" value="${esc(p.school)}"></div>
+ <div><label>Jantina</label><select data-k="gender"><option value="">Pilih</option>${['Lelaki','Perempuan'].map(g=>`<option${p.gender===g?' selected':''}>${g}</option>`).join('')}</select></div>
+ <div><label>Tingkatan / Tahun</label><select data-k="level"><option value="">Pilih</option>${['Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3','Tingkatan 4'].map(g=>`<option${p.level===g?' selected':''}>${g}</option>`).join('')}</select></div>
+ </div></div>`).join('');
+ $('addp').disabled=parts.length>=CONFIG.maxParticipants;
+ money();
+}
+function money(){
+ $('tn').textContent=parts.length+' peserta × '+RM(CONFIG.feePerParticipant);
+ $('tt').textContent=RM(total());
+ document.querySelectorAll('.amt').forEach(e=>e.textContent=RM(total()));
+}
+$('plist').addEventListener('input',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ const p=parts.find(x=>x.id==e.target.closest('.pcard').dataset.id);p[k]=e.target.value;e.target.classList.remove('bad');
+});
+$('plist').addEventListener('click',e=>{
+ const d=e.target.dataset.del;if(!d)return;
+ parts=parts.filter(x=>x.id!=d);render();
+});
+$('addp').onclick=addPart;
+
+function mark(el,bad){el.classList.toggle('bad',bad);return !bad}
+function validate1(){
+ let ok=true,first=null;
+ const chk=(el,cond)=>{if(!mark(el,!cond)){ok=false;first=first||el}};
+ chk($('pn'),$('pn').value.trim().length>2);
+ chk($('pic'),/^\d{6}-?\d{2}-?\d{4}$/.test($('pic').value.trim()));
+ chk($('ph'),/^\+?\d[\d\s-]{8,13}$/.test($('ph').value.trim()));
+ if($('pe').value.trim())chk($('pe'),/^\S+@\S+\.\S+$/.test($('pe').value.trim()));
+ document.querySelectorAll('.pcard').forEach(c=>{
+  const p=parts.find(x=>x.id==c.dataset.id);
+  const q=k=>c.querySelector('[data-k="'+k+'"]');
+  chk(q('name'),p.name.trim().length>2);
+  chk(q('age'),+p.age>=10&&+p.age<=15);
+  chk(q('ic'),/^\d{6}-?\d{2}-?\d{4}$/.test(p.ic.trim()));
+  chk(q('school'),p.school.trim().length>2);
+  chk(q('gender'),!!p.gender);chk(q('level'),!!p.level);
+ });
+ if(!ok){first.scrollIntoView({behavior:'smooth',block:'center'});first.focus();}
+ return ok;
+}
+['pn','pic','ph','pe'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
+
+function go(n){
+ step=n;
+ ['s1','s2','s3','s4'].forEach((s,i)=>$(s).classList.toggle('hide',i+1!==n));
+ [...$('steps').children].forEach((d,i)=>{d.className=i+1===n?'on':(i+1<n?'done':'')});
+ $('steps').classList.toggle('hide',n===4);
+ if(n===3)review();
+ window.scrollTo({top:document.querySelector('main').offsetTop-20,behavior:'smooth'});
+}
+$('to2').onclick=()=>{if(validate1())go(2)};
+$('to3').onclick=()=>{
+ if(!file){$('rm').textContent='Sila muat naik resit pembayaran dahulu.';return}
+ go(3)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+// receipt upload
+const OKT=['image/jpeg','image/png','application/pdf'];
+$('drop').onclick=()=>$('rf').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('rf').click()}};
+$('rf').onchange=e=>{
+ const fl=e.target.files[0];if(!fl)return;
+ if(!OKT.includes(fl.type)){$('rm').textContent='Format tidak disokong. Gunakan JPG, PNG atau PDF.';e.target.value='';return}
+ if(fl.size>5*1024*1024){$('rm').textContent='Fail terlalu besar. Maksimum 5 MB.';e.target.value='';return}
+ file=fl;$('rm').textContent='';showPrev();
+};
+function showPrev(){
+ const box=$('rprev');
+ if(!file){box.classList.add('hide');$('drop').classList.remove('hide');return}
+ const thumb=file.type==='application/pdf'?'<div class="pdf">PDF</div>':'<img alt="Pratonton resit" src="'+URL.createObjectURL(file)+'">';
+ box.innerHTML=thumb+'<div class="t"><b>'+esc(file.name)+'</b><br><small>'+(file.size/1024).toFixed(0)+' KB</small></div><button type="button" class="btn del sm" id="rrm">Buang</button>';
+ box.classList.remove('hide');$('drop').classList.add('hide');
+ $('rrm').onclick=()=>{file=null;$('rf').value='';showPrev()};
+}
+
+function review(){
+ const r=(a,b)=>`<div class="rv"><span>${a}</span><span>${esc(b)}</span></div>`;
+ let h='<h3 style="margin:4px 0">Ibu bapa / penjaga</h3>'+r('Nama',$('pn').value)+r('IC',$('pic').value)+r('Telefon',$('ph').value)+r('Email',$('pe').value||'-')+r('Alamat',$('pa').value||'-');
+ parts.forEach((p,i)=>{h+='<h3 style="margin:18px 0 4px">Peserta '+(i+1)+'</h3>'+r('Nama',p.name)+r('Umur',p.age+' tahun')+r('IC',p.ic)+r('Sekolah',p.school)+r('Jantina',p.gender)+r('Tahun / Tingkatan',p.level)});
+ h+='<h3 style="margin:18px 0 4px">Ringkasan</h3>'+r('Jumlah peserta',parts.length)+r('Jumlah bayaran',RM(total()))+r('Resit',file?file.name:'-')+r('Status bayaran','Menunggu Pengesahan');
+ $('rv').innerHTML=h;
+}
+
+// submit (demo: backend disambung kemudian)
+$('send').onclick=async()=>{
+ if(sending)return;sending=true;$('send').disabled=true;$('ov').classList.add('on');$('sm').textContent='';
+ try{
+  await new Promise(r=>setTimeout(r,1400));
+  const ref='KAMI-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  done(ref);
+ }catch(e){$('sm').textContent='Penghantaran gagal. Semak sambungan internet dan cuba lagi.';$('send').disabled=false;sending=false}
+ $('ov').classList.remove('on');
+};
+function done(ref){
+ $('ref').textContent=ref;
+ const msg=['Salam, saya telah mendaftar program '+CONFIG.programName+'.','','No. Rujukan: '+ref,'Penjaga: '+$('pn').value.trim(),'Peserta:']
+  .concat(parts.map((p,i)=>(i+1)+'. '+p.name.trim()+' ('+p.age+' tahun)'))
+  .concat(['Jumlah peserta: '+parts.length,'Jumlah bayaran: '+RM(total()),'Status bayaran: Menunggu Pengesahan']).join('\n');
+ $('wa').href='https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(msg);
+ go(4);
+}
+addPart();go(1);
+</script>
+</body>
+</html>
