@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base target="_top">
 <title>Pendaftaran KAMI – Kem Amal Islami</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
+/* >>> UBAH: WARNA. --em = hijau utama, --em2 = hijau gelap, --gold = emas, --bg = latar halaman */
 :root{--em:#0b5d45;--em2:#064431;--gold:#c8a24a;--gold-soft:#f3e9cc;--bg:#f6f8f5;--card:#fff;--ink:#17261f;--mute:#5d6e65;--line:#dbe3dd;--err:#b3261e;--ok:#0b5d45;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -102,7 +104,7 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--mute);font-size:.92rem}
 <div class="full"><label>Email <i>(pilihan)</i></label><input id="pe" type="email"></div>
 <div class="full"><label>Alamat <i>(pilihan)</i></label><textarea id="pa" rows="2"></textarea></div>
 </div></div>
-<div class="card"><h2>Maklumat peserta</h2><p class="sub">Umur 10 hingga 15 tahun. Tekan “Tambah peserta” untuk daftar adik-beradik.</p>
+<div class="card"><h2>Maklumat peserta</h2><p class="sub">Umur <span id="ageTxt">10 hingga 15</span> tahun. Tekan “Tambah peserta” untuk daftar adik-beradik.</p>
 <div id="plist"></div>
 <button class="btn ghost add" id="addp" type="button">+ Tambah Peserta</button></div>
 <div class="total"><div>Jumlah bayaran<br><small id="tn"></small></div><b id="tt"></b></div>
@@ -138,26 +140,48 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--mute);font-size:.92rem}
 <a class="btn gold" id="wg" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Sertai Grup WhatsApp KAMI</a></div></div>
 </section>
 </main>
-<p class="demo">Pratonton reka bentuk. Data belum disimpan ke Google Sheets atau Drive; ini disambung selepas reka bentuk diluluskan.</p>
 <div class="ov" id="ov"><div><div class="sp"></div><b>Menghantar pendaftaran…</b><br><small>Jangan tutup halaman ini.</small></div></div>
 
 <script>
-// ===== CONFIGURATION (ubah di sini; kemudian dipindah ke sheet CONFIG) =====
-const CONFIG={
+// ############################################################################
+//  PANDUAN SUNTING: Index.html  (cari tanda  >>> UBAH  untuk mencari tempat)
+//
+//  A. NILAI PROGRAM (tarikh, lokasi, yuran, bank, QR, poster, WhatsApp, kuota)
+//     JANGAN ubah di sini. Ubah dalam sheet CONFIG di Google Sheets.
+//     Nilai dalam blok CONFIG di bawah hanyalah nilai lalai untuk pratonton.
+//  B. WARNA / RUPA      : bahagian <style> di atas, cari  >>> UBAH: WARNA
+//  C. MESEJ WHATSAPP    : fungsi done() di hujung, cari  >>> UBAH: MESEJ WHATSAPP
+//  D. UMUR & TAHUN/TINGKATAN: ubah dalam Code.gs (APP.MIN_AGE, MAX_AGE, LEVELS).
+//     Halaman ini membacanya daripada Code.gs secara automatik.
+//  F. URL APPS SCRIPT   : dalam blok CONFIG di bawah, cari  >>> UBAH: URL APPS SCRIPT
+//  E. TAJUK/TEKS TETAP (cth "Maklumat ibu bapa / penjaga"): terus dalam HTML di atas.
+//  Selepas ubah: Deploy > Manage deployments > Edit > New version > Deploy.
+// ############################################################################
+// >>> BLOK CONFIG (nilai lalai sahaja; sheet CONFIG akan menggantikannya)
+let CONFIG={
  programName:'KAMI – Kem Amal Islami',
  tagline:'Kem ibadah dan amal untuk anak-anak berumur 10 hingga 15 tahun.',
- programDate:'7 -9 Disember', venue:'SRITI Batu Muda',
- feePerParticipant:35,
- posterUrl:'https://i.postimg.cc/RFVdYynH/Whats-App-Image-2026-11-30-at-00-56-46.jpg', qrUrl:'',
- recipient:'SRITI BATU MUDA', bank:'Maybank', account:'[Nombor akaun]',
- whatsappNumber:'601135253463', groupLink:'https://chat.whatsapp.com/L3W9ZKhgdH8H5OYbP5AOzT',
- maxParticipants:10
+ programDate:'[Tarikh program]', venue:'[Lokasi program]',
+ feePerParticipant:100,
+ posterUrl:'', qrUrl:'',
+ recipient:'[Nama penerima]', bank:'[Nama bank]', account:'[Nombor akaun]',
+ whatsappNumber:'60123456789', groupLink:'#',
+ // >>> UBAH: URL APPS SCRIPT (alamat /exec dari Deploy > Web app). Dipakai hanya jika halaman ini dihoskan di luar Apps Script.
+ scriptUrl:'https://script.google.com/macros/s/AKfycbwhOPbxR1eDuWxcrvZpDK0CKOydRTbUNWPyusUpkGR1idU9PF2Rpgqc5_ceUBBT-SnA9w/exec',
+ maxParticipants:10,
+ minAge:10, maxAge:15,
+ levels:['Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3','Tingkatan 4'],
+ registrationOpen:true
 };
 // ===========================================================================
 const $=id=>document.getElementById(id);
 const RM=n=>'RM'+n.toLocaleString('ms-MY',{minimumFractionDigits:0});
 let parts=[],uid=0,file=null,sending=false,step=1;
 
+function applyConfig(){
+if(CONFIG.registrationOpen===false){
+ $('s1').innerHTML='<div class="card"><h2>Pendaftaran ditutup</h2><p class="sub">Terima kasih. Pendaftaran KAMI telah ditutup atau kuota telah penuh.</p></div>';
+ $('steps').classList.add('hide');return}
 $('ttl').textContent=CONFIG.programName;$('tag').textContent=CONFIG.tagline;
 $('facts').innerHTML='<span></span><span></span><span></span>';
 const f=$('facts').children;f[0].textContent=CONFIG.programDate;f[1].textContent=CONFIG.venue;f[2].textContent=RM(CONFIG.feePerParticipant)+' seorang';
@@ -165,6 +189,14 @@ $('poster').innerHTML=CONFIG.posterUrl?'<img alt="Poster program KAMI" src="'+CO
 $('qr').innerHTML=CONFIG.qrUrl?'<img alt="QR pembayaran" src="'+CONFIG.qrUrl+'">':'Ruang kod QR<br>(CONFIG.qrUrl)';
 $('bn').textContent=CONFIG.recipient;$('bk').textContent=CONFIG.bank;$('ba').textContent=CONFIG.account;
 $('wg').href=CONFIG.groupLink;
+$('ageTxt').textContent=CONFIG.minAge+' hingga '+CONFIG.maxAge;
+render();
+}
+function loadConfig(){
+ const ok=c=>{CONFIG=Object.assign(CONFIG,c);applyConfig()};
+ if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(ok).withFailureHandler(()=>{}).getPublicConfig();return}
+ if(CONFIG.scriptUrl)fetch(CONFIG.scriptUrl+'?action=config').then(r=>r.json()).then(ok).catch(()=>{});
+}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const total=()=>parts.length*CONFIG.feePerParticipant;
@@ -178,11 +210,11 @@ function render(){
  <div class="phead"><h3>Peserta ${i+1}</h3>${parts.length>1?'<button type="button" class="btn del sm" data-del="'+p.id+'">Padam</button>':''}</div>
  <div class="grid">
  <div class="full"><label>Nama penuh</label><input data-k="name" value="${esc(p.name)}"></div>
- <div><label>Umur (10–15)</label><input data-k="age" type="number" inputmode="numeric" min="10" max="15" value="${esc(p.age)}"></div>
+ <div><label>Umur (${CONFIG.minAge}–${CONFIG.maxAge})</label><input data-k="age" type="number" inputmode="numeric" min="${CONFIG.minAge}" max="${CONFIG.maxAge}" value="${esc(p.age)}"></div>
  <div><label>Nombor IC</label><input data-k="ic" inputmode="numeric" maxlength="14" value="${esc(p.ic)}"></div>
  <div class="full"><label>Nama sekolah</label><input data-k="school" value="${esc(p.school)}"></div>
  <div><label>Jantina</label><select data-k="gender"><option value="">Pilih</option>${['Lelaki','Perempuan'].map(g=>`<option${p.gender===g?' selected':''}>${g}</option>`).join('')}</select></div>
- <div><label>Tingkatan / Tahun</label><select data-k="level"><option value="">Pilih</option>${['Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3','Tingkatan 4'].map(g=>`<option${p.level===g?' selected':''}>${g}</option>`).join('')}</select></div>
+ <div><label>Tingkatan / Tahun</label><select data-k="level"><option value="">Pilih</option>${CONFIG.levels.map(g=>`<option${p.level===g?' selected':''}>${g}</option>`).join('')}</select></div>
  </div></div>`).join('');
  $('addp').disabled=parts.length>=CONFIG.maxParticipants;
  money();
@@ -214,7 +246,7 @@ function validate1(){
   const p=parts.find(x=>x.id==c.dataset.id);
   const q=k=>c.querySelector('[data-k="'+k+'"]');
   chk(q('name'),p.name.trim().length>2);
-  chk(q('age'),+p.age>=10&&+p.age<=15);
+  chk(q('age'),+p.age>=CONFIG.minAge&&+p.age<=CONFIG.maxAge);
   chk(q('ic'),/^\d{6}-?\d{2}-?\d{4}$/.test(p.ic.trim()));
   chk(q('school'),p.school.trim().length>2);
   chk(q('gender'),!!p.gender);chk(q('level'),!!p.level);
@@ -265,25 +297,41 @@ function review(){
  $('rv').innerHTML=h;
 }
 
-// submit (demo: backend disambung kemudian)
+// ===== Hantar ke Google Apps Script =====
+const TOKEN=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('t'+Date.now()+Math.random().toString(36).slice(2,10));
+function fileToBase64(fl){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('read'));r.readAsDataURL(fl)})}
+function fail(m){$('sm').textContent=m;$('send').disabled=false;sending=false;$('ov').classList.remove('on')}
+// Di dalam Apps Script: guna google.script.run. Di luar: guna CONFIG.scriptUrl (perlukan doPost dalam Code.gs).
+function callSubmit(payload){
+ return new Promise((res,rej)=>{
+  if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(res).withFailureHandler(rej).submitRegistration(payload);return}
+  if(!CONFIG.scriptUrl){rej(new Error('nourl'));return}
+  fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submit',payload:payload})}).then(r=>r.json()).then(res).catch(rej);
+ });
+}
 $('send').onclick=async()=>{
- if(sending)return;sending=true;$('send').disabled=true;$('ov').classList.add('on');$('sm').textContent='';
+ if(sending)return;
+ sending=true;$('send').disabled=true;$('ov').classList.add('on');$('sm').textContent='';
+ let b64;try{b64=await fileToBase64(file)}catch(e){return fail('Resit tidak dapat dibaca. Sila pilih semula fail resit.')}
+ const payload={token:TOKEN,parent:{name:$('pn').value,ic:$('pic').value,phone:$('ph').value,email:$('pe').value,address:$('pa').value},
+  participants:parts.map(p=>({name:p.name,age:p.age,ic:p.ic,school:p.school,gender:p.gender,level:p.level})),
+  receipt:{name:file.name,mime:file.type,data:b64}};
  try{
-  await new Promise(r=>setTimeout(r,1400));
-  const ref='KAMI-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  done(ref);
- }catch(e){$('sm').textContent='Penghantaran gagal. Semak sambungan internet dan cuba lagi.';$('send').disabled=false;sending=false}
- $('ov').classList.remove('on');
+  const r=await callSubmit(payload);
+  if(r&&r.ok){$('ov').classList.remove('on');done(r.bookingId,r.total)}
+  else fail((r&&r.error)||'Pendaftaran gagal. Sila cuba lagi.');
+ }catch(e){fail('Sambungan terputus atau pelayan sibuk. Sila cuba lagi. Pendaftaran tidak akan berganda.')}
 };
-function done(ref){
+// >>> UBAH: MESEJ WHATSAPP (teks mesej yang dihantar ke penganjur; ubah ayat dalam array di bawah)
+function done(ref,srvTotal){
  $('ref').textContent=ref;
  const msg=['Salam, saya telah mendaftar program '+CONFIG.programName+'.','','No. Rujukan: '+ref,'Penjaga: '+$('pn').value.trim(),'Peserta:']
   .concat(parts.map((p,i)=>(i+1)+'. '+p.name.trim()+' ('+p.age+' tahun)'))
-  .concat(['Jumlah peserta: '+parts.length,'Jumlah bayaran: '+RM(total()),'Status bayaran: Menunggu Pengesahan']).join('\n');
+  .concat(['Jumlah peserta: '+parts.length,'Jumlah bayaran: '+RM(srvTotal==null?total():srvTotal),'Status bayaran: Menunggu Pengesahan']).join('\n');
  $('wa').href='https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(msg);
  go(4);
 }
-addPart();go(1);
+applyConfig();addPart();go(1);loadConfig();
 </script>
 </body>
 </html>
