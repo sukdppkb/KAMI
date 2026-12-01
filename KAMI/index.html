@@ -18,8 +18,8 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.2}
 .hero{background:var(--em2);color:#fff;position:relative;overflow:hidden;padding:28px 18px 56px}
 .hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
 .wrap{max-width:760px;margin:0 auto;position:relative}
-.poster{width:100%;aspect-ratio:210/297;max-height:none;border-radius:14px;border:2px solid var(--gold);background:#0a4f3b center/contain no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:0;color:#e9dcae;overflow:hidden;}
-.poster img{width:100%;height:100%;object-fit:contain;display:block;}
+.poster{width:100%;aspect-ratio:4/5;max-height:520px;border-radius:14px;border:2px solid var(--gold);background:#0a4f3b center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e9dcae;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
 .hero h1{font-size:clamp(1.9rem,6vw,2.8rem);margin:22px 0 6px}
 .hero p{margin:0;color:#cfe3d8}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -103,6 +103,7 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--mute);font-size:.92rem}
 <div><label>Telefon / WhatsApp</label><input id="ph" type="tel" inputmode="tel" placeholder="cth: 0123456789"></div>
 <div class="full"><label>Email <i>(pilihan)</i></label><input id="pe" type="email"></div>
 <div class="full"><label>Alamat <i>(pilihan)</i></label><textarea id="pa" rows="2"></textarea></div>
+<div class="full"><label>Catatan <i>(pilihan)</i></label><textarea id="pnote" rows="3" maxlength="500" placeholder="Cth: pesanan atau maklumat tambahan"></textarea></div>
 </div></div>
 <div class="card"><h2>Maklumat peserta</h2><p class="sub">Umur <span id="ageTxt">10 hingga 15</span> tahun. Tekan “Tambah peserta” untuk daftar adik-beradik.</p>
 <div id="plist"></div>
@@ -167,10 +168,10 @@ let CONFIG={
  recipient:'[Nama penerima]', bank:'[Nama bank]', account:'[Nombor akaun]',
  whatsappNumber:'60123456789', groupLink:'#',
  // >>> UBAH: URL APPS SCRIPT (alamat /exec dari Deploy > Web app). Dipakai hanya jika halaman ini dihoskan di luar Apps Script.
- scriptUrl:'https://script.google.com/macros/s/AKfycbz3hgwZNZNoGO_4YaQduYugf7FPpWnJWW510rB-H4Mmlja8fWZJk7GEtszJey5BEjmf9A/exec',
+ scriptUrl:'https://script.google.com/macros/s/AKfycbzv4swIoxXuly555NzIppT86XF8NpCxdhgCfSFUvhBoD_0UuLV9g5AvfIHe9IvZNCUHsg/exec',
  maxParticipants:10,
  minAge:10, maxAge:15,
- levels:['Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3','Tingkatan 4'],
+ levels:['Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3'],
  registrationOpen:true
 };
 // ===========================================================================
@@ -291,7 +292,7 @@ function showPrev(){
 
 function review(){
  const r=(a,b)=>`<div class="rv"><span>${a}</span><span>${esc(b)}</span></div>`;
- let h='<h3 style="margin:4px 0">Ibu bapa / penjaga</h3>'+r('Nama',$('pn').value)+r('IC',$('pic').value)+r('Telefon',$('ph').value)+r('Email',$('pe').value||'-')+r('Alamat',$('pa').value||'-');
+ let h='<h3 style="margin:4px 0">Ibu bapa / penjaga</h3>'+r('Nama',$('pn').value)+r('IC',$('pic').value)+r('Telefon',$('ph').value)+r('Email',$('pe').value||'-')+r('Alamat',$('pa').value||'-')+r('Catatan',$('pnote').value||'-');
  parts.forEach((p,i)=>{h+='<h3 style="margin:18px 0 4px">Peserta '+(i+1)+'</h3>'+r('Nama',p.name)+r('Umur',p.age+' tahun')+r('IC',p.ic)+r('Sekolah',p.school)+r('Jantina',p.gender)+r('Tahun / Tingkatan',p.level)});
  h+='<h3 style="margin:18px 0 4px">Ringkasan</h3>'+r('Jumlah peserta',parts.length)+r('Jumlah bayaran',RM(total()))+r('Resit',file?file.name:'-')+r('Status bayaran','Menunggu Pengesahan');
  $('rv').innerHTML=h;
@@ -313,7 +314,7 @@ $('send').onclick=async()=>{
  if(sending)return;
  sending=true;$('send').disabled=true;$('ov').classList.add('on');$('sm').textContent='';
  let b64;try{b64=await fileToBase64(file)}catch(e){return fail('Resit tidak dapat dibaca. Sila pilih semula fail resit.')}
- const payload={token:TOKEN,parent:{name:$('pn').value,ic:$('pic').value,phone:$('ph').value,email:$('pe').value,address:$('pa').value},
+ const payload={token:TOKEN,parent:{name:$('pn').value,ic:$('pic').value,phone:$('ph').value,email:$('pe').value,address:$('pa').value,note:$('pnote').value},
   participants:parts.map(p=>({name:p.name,age:p.age,ic:p.ic,school:p.school,gender:p.gender,level:p.level})),
   receipt:{name:file.name,mime:file.type,data:b64}};
  try{
